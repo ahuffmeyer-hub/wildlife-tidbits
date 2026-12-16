@@ -13,7 +13,7 @@ window.SITE = {
 
   // Newsletter signup. Paste your provider's form action URL
   // (Beehiiv / Kit / Mailchimp). Leave "" while signups aren't open.
-  newsletterAction: "",
+  newsletterAction: "https://app.kit.com/forms/10342528/subscriptions",
 
   // Episodes, newest first. While this list is empty the site shows
   // "coming soon" placeholders in the player and the library.

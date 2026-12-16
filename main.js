@@ -34,14 +34,33 @@
   const form = $("signup-form");
   if (form) {
     if (SITE.newsletterAction) form.action = SITE.newsletterAction;
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const note = $("signup-note"), btn = $("signup-btn");
       if (!SITE.newsletterAction) {
-        e.preventDefault();
-        $("signup-note").textContent = "Signups open soon — check back when the first episode drops.";
+        note.textContent = "Signups open soon — check back when the first episode drops.";
         return;
       }
-      // Provider form opens in a new tab; confirm here too.
-      setTimeout(() => { $("signup-btn").textContent = "You’re in ✓"; }, 50);
+      btn.disabled = true;
+      btn.textContent = "Subscribing…";
+      try {
+        const res = await fetch(SITE.newsletterAction, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.status === "failed") throw new Error("failed");
+        form.reset();
+        btn.textContent = "You’re in ✓";
+        note.textContent = "Almost done — check your inbox to confirm your subscription.";
+      } catch (err) {
+        // Network/CORS hiccup: fall back to Kit's own page in a new tab.
+        btn.disabled = false;
+        btn.textContent = "Subscribe";
+        form.submit();
+        note.textContent = "Finish signing up in the tab that just opened.";
+      }
     });
   }
 
