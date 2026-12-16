@@ -19,5 +19,5 @@ Static site (plain HTML/CSS/JS, no build step). Deployed on Vercel; every push t
 ## Conventions
 - Keep it build-free unless the owner asks for a framework (handoff suggests Astro once RSS is live).
 - Match the design-reference specs; Lexend font; mobile must work at 375px.
-- Contact email `hello@wildlifetidbits.com` is a placeholder — confirm before changing.
+- Contact emails (confirmed Dec 2026): `hello@wildlifetidbits.com` for general inquiries (About CTA + footer on both pages); `audra@wildlifetidbits.com` is Audra's direct contact in the About bio.
 - Preview locally: `npx serve .` then open http://localhost:3000
